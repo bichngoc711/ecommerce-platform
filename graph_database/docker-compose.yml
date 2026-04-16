@@ -1,0 +1,27 @@
+ 
+version: '3.8'
+
+services:
+  neo4j:
+    image: neo4j:5
+    container_name: graph_db
+    environment:
+      - NEO4J_AUTH=neo4j/password123
+      - NEO4J_PLUGINS=["apoc", "graph-data-science"]
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    volumes:
+      - neo4j_data:/data
+      - neo4j_logs:/logs
+    networks:
+      - ecommerce_network
+    restart: unless-stopped
+
+networks:
+  ecommerce_network:
+    external: true
+
+volumes:
+  neo4j_data:
+  neo4j_logs:

@@ -1,0 +1,52 @@
+[
+  {
+    "question": "How do I track my order?",
+    "answer": "You can track your order by entering your order number on the tracking page. You'll also receive email updates with tracking information once your order ships.",
+    "category": "orders"
+  },
+  {
+    "question": "What is your return policy?",
+    "answer": "We accept returns within 30 days of purchase. Items must be unused and in original packaging with all tags attached. Contact our support team to initiate a return.",
+    "category": "returns"
+  },
+  {
+    "question": "How long does shipping take?",
+    "answer": "Standard shipping takes 5-7 business days. Express shipping takes 2-3 business days. Overnight shipping is available for orders placed before 2 PM.",
+    "category": "shipping"
+  },
+  {
+    "question": "Do you ship internationally?",
+    "answer": "Yes, we ship to most countries worldwide. International shipping rates and delivery times vary by location. You can see the exact cost at checkout.",
+    "category": "shipping"
+  },
+  {
+    "question": "What payment methods do you accept?",
+    "answer": "We accept all major credit cards (Visa, Mastercard, American Express), PayPal, Apple Pay, and Google Pay.",
+    "category": "payment"
+  },
+  {
+    "question": "How can I cancel my order?",
+    "answer": "You can cancel your order within 1 hour of placing it. Go to your order history and click 'Cancel Order'. After 1 hour, please contact customer support.",
+    "category": "orders"
+  },
+  {
+    "question": "Do you offer free shipping?",
+    "answer": "Yes! We offer free standard shipping on all orders over $50 within the continental United States.",
+    "category": "shipping"
+  },
+  {
+    "question": "How do I create an account?",
+    "answer": "Click the 'Sign Up' button in the top right corner. Enter your email, create a password, and fill in your basic information. It only takes a minute!",
+    "category": "account"
+  },
+  {
+    "question": "I forgot my password. How do I reset it?",
+    "answer": "Click 'Forgot Password' on the login page. Enter your email address and we'll send you a link to reset your password.",
+    "category": "account"
+  },
+  {
+    "question": "Are my payment details secure?",
+    "answer": "Yes, we use industry-standard SSL encryption to protect your payment information. We never store your full credit card details on our servers.",
+    "category": "security"
+  }
+]

@@ -1,0 +1,300 @@
+ 
+version: '3.8'
+
+services:
+  # API Gateway
+  api_gateway:
+    build: ./api_gateway
+    container_name: api_gateway
+    ports:
+      - "80:80"
+    depends_on:
+      - auth_service
+      - user_service
+      - product_service
+      - cart_service
+      - order_service
+      - payment_service
+      - inventory_service
+      - ai_service
+    networks:
+      - ecommerce_network
+    restart: unless-stopped
+
+  # Discovery Service
+  discovery_service:
+    build: ./discovery_service
+    container_name: discovery_service
+    ports:
+      - "8500:8500"
+    networks:
+      - ecommerce_network
+    restart: unless-stopped
+
+  # Auth Service
+  auth_service:
+    build: ./auth_service
+    container_name: auth_service
+    ports:
+      - "8001:8001"
+    environment:
+      - DATABASE_URL=postgresql://postgres:postgres@auth_db:5432/auth_db
+    depends_on:
+      - auth_db
+    networks:
+      - ecommerce_network
+    restart: unless-stopped
+
+  auth_db:
+    image: postgres:15
+    container_name: auth_db
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=auth_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - auth_db_data:/var/lib/postgresql/data
+    networks:
+      - ecommerce_network
+    restart: unless-stopped
+
+  # User Service
+  user_service:
+    build: ./user_service
+    container_name: user_service
+    ports:
+      - "8002:8002"
+    environment:
+      - DATABASE_URL=postgresql://postgres:postgres@user_db:5432/user_db
+    depends_on:
+      - user_db
+    networks:
+      - ecommerce_network
+    restart: unless-stopped
+
+  user_db:
+    image: postgres:15
+    container_name: user_db
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=user_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - user_db_data:/var/lib/postgresql/data
+    networks:
+      - ecommerce_network
+    restart: unless-stopped
+
+  # Product Service
+  product_service:
+    build: ./product_service
+    container_name: product_service
+    ports:
+      - "8003:8003"
+    environment:
+      - DB_NAME=product_db
+      - DB_USER=postgres
+      - DB_PASSWORD=postgres
+      - DB_HOST=product_db
+    depends_on:
+      - product_db
+    volumes:
+      - ./product_service/media:/app/media
+    networks:
+      - ecommerce_network
+    restart: unless-stopped
+
+  product_db:
+    image: postgres:15
+    container_name: product_db
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=product_db
+    ports:
+      - "5434:5432"
+    volumes:
+      - product_db_data:/var/lib/postgresql/data
+    networks:
+      - ecommerce_network
+    restart: unless-stopped
+
+  # Cart Service
+  cart_service:
+    build: ./cart_service
+    container_name: cart_service
+    ports:
+      - "8004:8004"
+    environment:
+      - DATABASE_URL=postgresql://postgres:postgres@cart_db:5432/cart_db
+    depends_on:
+      - cart_db
+    networks:
+      - ecommerce_network
+    restart: unless-stopped
+
+  cart_db:
+    image: postgres:15
+    container_name: cart_db
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=cart_db
+    ports:
+      - "5435:5432"
+    volumes:
+      - cart_db_data:/var/lib/postgresql/data
+    networks:
+      - ecommerce_network
+    restart: unless-stopped
+
+  # Order Service
+  order_service:
+    build: ./order_service
+    container_name: order_service
+    ports:
+      - "8005:8005"
+    environment:
+      - DATABASE_URL=postgresql://postgres:postgres@order_db:5432/order_db
+    depends_on:
+      - order_db
+    networks:
+      - ecommerce_network
+    restart: unless-stopped
+
+  order_db:
+    image: postgres:15
+    container_name: order_db
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=order_db
+    ports:
+      - "5436:5432"
+    volumes:
+      - order_db_data:/var/lib/postgresql/data
+    networks:
+      - ecommerce_network
+    restart: unless-stopped
+
+  # Payment Service
+  payment_service:
+    build: ./payment_service
+    container_name: payment_service
+    ports:
+      - "8006:8006"
+    environment:
+      - DATABASE_URL=postgresql://postgres:postgres@payment_db:5432/payment_db
+    depends_on:
+      - payment_db
+    networks:
+      - ecommerce_network
+    restart: unless-stopped
+
+  payment_db:
+    image: postgres:15
+    container_name: payment_db
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=payment_db
+    ports:
+      - "5438:5432"
+    volumes:
+      - payment_db_data:/var/lib/postgresql/data
+    networks:
+      - ecommerce_network
+    restart: unless-stopped
+
+  # Inventory Service
+  inventory_service:
+    build: ./inventory_service
+    container_name: inventory_service
+    ports:
+      - "8007:8007"
+    environment:
+      - DATABASE_URL=postgresql://postgres:postgres@inventory_db:5432/inventory_db
+    depends_on:
+      - inventory_db
+    networks:
+      - ecommerce_network
+    restart: unless-stopped
+
+  inventory_db:
+    image: postgres:15
+    container_name: inventory_db
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=inventory_db
+    ports:
+      - "5437:5432"
+    volumes:
+      - inventory_db_data:/var/lib/postgresql/data
+    networks:
+      - ecommerce_network
+    restart: unless-stopped
+
+  # AI Service
+  ai_service:
+    build: ./ai_service
+    container_name: ai_service
+    ports:
+      - "5000:5000"
+    environment:
+      - REDIS_HOST=redis
+      - NEO4J_URI=bolt://neo4j:7687
+    depends_on:
+      - redis
+      - neo4j
+    volumes:
+      - ./ai_service/models:/app/models
+    networks:
+      - ecommerce_network
+    restart: unless-stopped
+
+  # Cache
+  redis:
+    image: redis:7-alpine
+    container_name: redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - ecommerce_network
+    restart: unless-stopped
+
+  # Graph Database
+  neo4j:
+    image: neo4j:5
+    container_name: neo4j
+    environment:
+      - NEO4J_AUTH=neo4j/password123
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    volumes:
+      - neo4j_data:/data
+    networks:
+      - ecommerce_network
+    restart: unless-stopped
+
+networks:
+  ecommerce_network:
+    driver: bridge
+
+volumes:
+  auth_db_data:
+  user_db_data:
+  product_db_data:
+  cart_db_data:
+  order_db_data:
+  payment_db_data:
+  inventory_db_data:
+  redis_data:
+  neo4j_data:

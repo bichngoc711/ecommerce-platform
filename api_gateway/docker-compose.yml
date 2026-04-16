@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  api_gateway:
+    build: .
+    container_name: api_gateway
+    ports:
+      - "80:80"
+    networks:
+      - ecommerce_network
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - nginx_cache:/var/cache/nginx
+    restart: unless-stopped
+    depends_on:
+      - auth_service
+      - user_service
+      - product_service
+      - cart_service
+      - order_service
+      - payment_service
+      - inventory_service
+      - ai_service
+
+networks:
+  ecommerce_network:
+    external: true
+
+volumes:
+  nginx_cache:

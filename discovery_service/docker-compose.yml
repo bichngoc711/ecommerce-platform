@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  discovery:
+    build: .
+    container_name: discovery_service
+    hostname: discovery_service
+    ports:
+      - "8500:8500"   # Web UI & API
+      - "8600:8600/udp" # DNS
+    volumes:
+      - consul_data:/consul/data
+      - ./config:/consul/config:ro
+    networks:
+      - ecommerce_network
+    restart: unless-stopped
+    environment:
+      - CONSUL_BIND_INTERFACE=eth0
+      - CONSUL_CLIENT_INTERFACE=eth0
+
+networks:
+  ecommerce_network:
+    external: true
+
+volumes:
+  consul_data:

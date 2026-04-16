@@ -1,0 +1,20 @@
+{
+  "Regular": {
+    "name": "Regular",
+    "avg_rating": 3.0416689481465258,
+    "advice": "Chào bạn! Sản phẩm bạn đang xem đang có chương trình giảm giá 15%. Đừng bỏ lỡ!",
+    "discount_code": "REGULAR10"
+  },
+  "Premium": {
+    "name": "Premium",
+    "avg_rating": 3.387878128738561,
+    "advice": "Cảm ơn quý khách đã là khách hàng thân thiết! Bạn có 5000 điểm thưởng, hãy đổi ngay để nhận ưu đãi đặc biệt.",
+    "discount_code": "PREMIUM20"
+  },
+  "New": {
+    "name": "New",
+    "avg_rating": 3.1971166505749142,
+    "advice": "Chào mừng bạn đến với cửa hàng! Nhập mã WELCOME để nhận giảm 10% cho đơn hàng đầu tiên.",
+    "discount_code": "WELCOME"
+  }
+}

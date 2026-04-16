@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+  inventory_service:
+    build: .
+    container_name: inventory_service
+    ports:
+      - "8007:8007"
+    environment:
+      - DATABASE_URL=postgresql://postgres:postgres@inventory_db:5432/inventory_db
+    depends_on:
+      - inventory_db
+    networks:
+      - ecommerce_network
+    restart: unless-stopped
+
+  inventory_db:
+    image: postgres:15
+    container_name: inventory_db
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=inventory_db
+    ports:
+      - "5437:5432"
+    volumes:
+      - inventory_db_data:/var/lib/postgresql/data
+    networks:
+      - ecommerce_network
+    restart: unless-stopped
+
+networks:
+  ecommerce_network:
+    external: true
+
+volumes:
+  inventory_db_data:

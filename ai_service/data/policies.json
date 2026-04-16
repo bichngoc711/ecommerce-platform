@@ -1,0 +1,26 @@
+[
+  {
+    "type": "privacy",
+    "title": "Privacy Policy",
+    "content": "We respect your privacy and are committed to protecting your personal data...",
+    "last_updated": "2024-01-01"
+  },
+  {
+    "type": "terms",
+    "title": "Terms of Service",
+    "content": "By accessing and using our services, you agree to be bound by these terms...",
+    "last_updated": "2024-01-01"
+  },
+  {
+    "type": "shipping",
+    "title": "Shipping Policy",
+    "content": "We offer various shipping methods to meet your needs. Standard shipping typically takes 5-7 business days...",
+    "last_updated": "2024-01-01"
+  },
+  {
+    "type": "returns",
+    "title": "Return Policy",
+    "content": "Items can be returned within 30 days of delivery for a full refund. Items must be unused and in original packaging...",
+    "last_updated": "2024-01-01"
+  }
+]

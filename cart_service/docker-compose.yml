@@ -1,0 +1,38 @@
+version: '3.8'
+
+services:
+  cart_service:
+    build: .
+    container_name: cart_service
+    ports:
+      - "8004:8004"
+    environment:
+      - DATABASE_URL=postgresql://postgres:postgres@cart_db:5432/cart_db
+      - PRODUCT_SERVICE_URL=http://product_service:8003
+    depends_on:
+      - cart_db
+    networks:
+      - ecommerce_network
+    restart: unless-stopped
+
+  cart_db:
+    image: postgres:15
+    container_name: cart_db
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=cart_db
+    ports:
+      - "5435:5432"
+    volumes:
+      - cart_db_data:/var/lib/postgresql/data
+    networks:
+      - ecommerce_network
+    restart: unless-stopped
+
+networks:
+  ecommerce_network:
+    external: true
+
+volumes:
+  cart_db_data:

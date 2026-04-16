@@ -1,0 +1,53 @@
+ 
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+
+  - job_name: 'node'
+    static_configs:
+      - targets: ['node-exporter:9100']
+
+  - job_name: 'api_gateway'
+    static_configs:
+      - targets: ['api_gateway:80']
+
+  - job_name: 'auth_service'
+    static_configs:
+      - targets: ['auth_service:8001']
+
+  - job_name: 'user_service'
+    static_configs:
+      - targets: ['user_service:8002']
+
+  - job_name: 'product_service'
+    static_configs:
+      - targets: ['product_service:8003']
+
+  - job_name: 'cart_service'
+    static_configs:
+      - targets: ['cart_service:8004']
+
+  - job_name: 'order_service'
+    static_configs:
+      - targets: ['order_service:8005']
+
+  - job_name: 'payment_service'
+    static_configs:
+      - targets: ['payment_service:8006']
+
+  - job_name: 'inventory_service'
+    static_configs:
+      - targets: ['inventory_service:8007']
+
+  - job_name: 'ai_service'
+    static_configs:
+      - targets: ['ai_service:5000']
+
+  - job_name: 'postgres'
+    static_configs:
+      - targets: ['postgres-exporter:9187']

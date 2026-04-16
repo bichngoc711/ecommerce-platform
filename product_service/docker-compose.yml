@@ -1,0 +1,27 @@
+  product_service:
+    build: .
+    container_name: product_service
+    ports:
+      - "8003:8003"
+    environment:
+      - DJANGO_ENV=dev
+      - DB_NAME=product_db
+      - DB_USER=postgres
+      - DB_PASSWORD=postgres
+      - DB_HOST=product_db
+      - DB_PORT=5432
+    depends_on:
+      - product_db
+    volumes:
+      - .:/app                    # ← Dòng quan trọng nhất (thêm vào)
+      - ./media:/app/media
+      - ./staticfiles:/app/staticfiles
+    networks:
+      - ecommerce_network
+    restart: unless-stopped
+    command: >
+      sh -c "
+        python manage.py makemigrations catalog --no-input &&
+        python manage.py migrate &&
+        gunicorn --bind 0.0.0.0:8003 --workers 4 --timeout 120 config.wsgi:application
+      "

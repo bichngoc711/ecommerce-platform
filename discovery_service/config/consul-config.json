@@ -1,0 +1,21 @@
+{
+  "datacenter": "ecommerce-dc",
+  "data_dir": "/consul/data",
+  "log_level": "INFO",
+  "node_name": "consul-server",
+  "server": true,
+  "bootstrap": true,
+  "ui_config": {
+    "enabled": true
+  },
+  "client_addr": "0.0.0.0",
+  "bind_addr": "0.0.0.0",
+  "connect": {
+    "enabled": true
+  },
+  "ports": {
+    "http": 8500,
+    "dns": 8600,
+    "grpc": 8502
+  }
+}
